@@ -239,7 +239,8 @@ export declare function handleGetWeeklyRace(_args: Record<string, unknown>): Pro
     entries: {
         rank: number;
         nickname: string;
-        country: string;
+        country: string | null;
+        eloRate: number;
         time: string;
         timeMs: number;
     }[];

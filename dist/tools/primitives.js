@@ -146,23 +146,26 @@ export async function handleGetVersus(args) {
     const id2 = String(args.identifier2);
     const season = args.season ? Number(args.season) : undefined;
     const versus = await api.getVersus(id1, id2, season);
-    const p1WinRate = winRate(versus.player1Wins, versus.totalMatches);
-    const p2WinRate = winRate(versus.player2Wins, versus.totalMatches);
+    const p1 = versus.players[0];
+    const p2 = versus.players[1];
+    const total = versus.results.ranked.total ?? 0;
+    const p1Wins = versus.results.ranked[p1.uuid] ?? 0;
+    const p2Wins = versus.results.ranked[p2.uuid] ?? 0;
     return {
-        totalMatches: versus.totalMatches,
+        totalMatches: total,
         player1: {
-            nickname: versus.player1.nickname,
-            eloRate: versus.player1.eloRate,
-            eloRank: versus.player1.eloRank,
-            wins: versus.player1Wins,
-            winRate: p1WinRate,
+            nickname: p1.nickname,
+            eloRate: p1.eloRate,
+            eloRank: p1.eloRank,
+            wins: p1Wins,
+            winRate: winRate(p1Wins, total),
         },
         player2: {
-            nickname: versus.player2.nickname,
-            eloRate: versus.player2.eloRate,
-            eloRank: versus.player2.eloRank,
-            wins: versus.player2Wins,
-            winRate: p2WinRate,
+            nickname: p2.nickname,
+            eloRate: p2.eloRate,
+            eloRank: p2.eloRank,
+            wins: p2Wins,
+            winRate: winRate(p2Wins, total),
         },
     };
 }
@@ -210,8 +213,9 @@ export async function handleGetWeeklyRace(_args) {
         count: entries.length,
         entries: entries.map((e) => ({
             rank: e.rank,
-            nickname: e.nickname,
-            country: e.country,
+            nickname: e.player.nickname,
+            country: e.player.country,
+            eloRate: e.player.eloRate,
             time: formatTime(e.time),
             timeMs: e.time,
         })),

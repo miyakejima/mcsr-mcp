@@ -242,11 +242,16 @@ export async function handleScoutOpponent(args: Record<string, unknown>) {
   if (myId) {
     try {
       const versus = await api.getVersus(myId, targetId);
+      const total = versus.results.ranked.total ?? 0;
+      const myPlayer = versus.players.find((p) => p.nickname.toLowerCase() === myId.toLowerCase()) ?? versus.players[0];
+      const theirPlayer = versus.players.find((p) => p !== myPlayer) ?? versus.players[1];
+      const myWins = versus.results.ranked[myPlayer.uuid] ?? 0;
+      const theirWins = versus.results.ranked[theirPlayer?.uuid ?? ""] ?? 0;
       h2h = {
-        totalMatches: versus.totalMatches,
-        myWins: versus.player1Wins,
-        theirWins: versus.player2Wins,
-        myWinRate: winRate(versus.player1Wins, versus.totalMatches),
+        totalMatches: total,
+        myWins,
+        theirWins,
+        myWinRate: winRate(myWins, total),
       };
     } catch {
       // Versus may return error if no matches played
@@ -305,11 +310,16 @@ export async function handleComparePlayers(args: Record<string, unknown>) {
   const p2Form = computeFormStats(p2Matches, p2.uuid);
 
   const h2h = versus
-    ? {
-        totalMatches: versus.totalMatches,
-        [p1.nickname]: { wins: versus.player1Wins, winRate: winRate(versus.player1Wins, versus.totalMatches) },
-        [p2.nickname]: { wins: versus.player2Wins, winRate: winRate(versus.player2Wins, versus.totalMatches) },
-      }
+    ? (() => {
+        const total = versus.results.ranked.total ?? 0;
+        const p1Wins = versus.results.ranked[p1.uuid] ?? 0;
+        const p2Wins = versus.results.ranked[p2.uuid] ?? 0;
+        return {
+          totalMatches: total,
+          [p1.nickname]: { wins: p1Wins, winRate: winRate(p1Wins, total) },
+          [p2.nickname]: { wins: p2Wins, winRate: winRate(p2Wins, total) },
+        };
+      })()
     : null;
 
   const formatPlayer = (user: typeof p1, form: FormStats) => ({

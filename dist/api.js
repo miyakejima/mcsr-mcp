@@ -84,7 +84,7 @@ export const api = {
     getVersusMatches(id1, id2, params) {
         return apiFetch(`/users/${encodeURIComponent(id1)}/versus/${encodeURIComponent(id2)}/matches`, params);
     },
-    getLeaderboard(season, count, offset) {
+    async getLeaderboard(season, count, offset) {
         const p = {};
         if (season !== undefined)
             p.season = season;
@@ -92,13 +92,15 @@ export const api = {
             p.count = count;
         if (offset !== undefined)
             p.offset = offset;
-        return apiFetch("/leaderboard", Object.keys(p).length ? p : undefined);
+        const data = await apiFetch("/leaderboard", Object.keys(p).length ? p : undefined);
+        return data.users ?? [];
     },
     getMatch(matchId) {
         return apiFetch(`/matches/${matchId}`);
     },
-    getWeeklyRace() {
-        return apiFetch("/weekly-race");
+    async getWeeklyRace() {
+        const data = await apiFetch("/weekly-race");
+        return data.leaderboard ?? [];
     },
 };
 //# sourceMappingURL=api.js.map

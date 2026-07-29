@@ -144,11 +144,12 @@ export interface Match {
 // ─── Versus ───────────────────────────────────────────────────────────────────
 
 export interface VersusStats {
-  player1: PlayerSummary;
-  player2: PlayerSummary;
-  totalMatches: number;
-  player1Wins: number;
-  player2Wins: number;
+  players: PlayerSummary[];
+  results: {
+    ranked: Record<string, number>; // keys: "total" + each player's uuid
+    casual: Record<string, number>;
+  };
+  changes: Record<string, number>;
 }
 
 // ─── Leaderboard ──────────────────────────────────────────────────────────────
@@ -170,11 +171,17 @@ export interface LeaderboardEntry {
 // ─── Weekly Race ──────────────────────────────────────────────────────────────
 
 export interface WeeklyRaceEntry {
-  uuid: string;
-  nickname: string;
-  country: string;
-  time: number;
   rank: number;
+  player: {
+    uuid: string;
+    nickname: string;
+    roleType: number;
+    eloRate: number;
+    eloRank: number;
+    country: string | null;
+  };
+  time: number;
+  replayExist: boolean;
 }
 
 // ─── Season History ───────────────────────────────────────────────────────────

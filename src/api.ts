@@ -141,19 +141,21 @@ export const api = {
     );
   },
 
-  getLeaderboard(season?: number, count?: number, offset?: number): Promise<LeaderboardEntry[]> {
+  async getLeaderboard(season?: number, count?: number, offset?: number): Promise<LeaderboardEntry[]> {
     const p: Record<string, number> = {};
     if (season !== undefined) p.season = season;
     if (count !== undefined) p.count = count;
     if (offset !== undefined) p.offset = offset;
-    return apiFetch<LeaderboardEntry[]>("/leaderboard", Object.keys(p).length ? p : undefined);
+    const data = await apiFetch<{ season: unknown; users: LeaderboardEntry[] }>("/leaderboard", Object.keys(p).length ? p : undefined);
+    return data.users ?? [];
   },
 
   getMatch(matchId: number): Promise<Match> {
     return apiFetch<Match>(`/matches/${matchId}`);
   },
 
-  getWeeklyRace(): Promise<WeeklyRaceEntry[]> {
-    return apiFetch<WeeklyRaceEntry[]>("/weekly-race");
+  async getWeeklyRace(): Promise<WeeklyRaceEntry[]> {
+    const data = await apiFetch<{ endsAt: number; id: string; leaderboard: WeeklyRaceEntry[]; seed: unknown }>("/weekly-race");
+    return data.leaderboard ?? [];
   },
 };

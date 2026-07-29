@@ -162,11 +162,12 @@ export interface Match {
     tag: string | null;
 }
 export interface VersusStats {
-    player1: PlayerSummary;
-    player2: PlayerSummary;
-    totalMatches: number;
-    player1Wins: number;
-    player2Wins: number;
+    players: PlayerSummary[];
+    results: {
+        ranked: Record<string, number>;
+        casual: Record<string, number>;
+    };
+    changes: Record<string, number>;
 }
 export interface LeaderboardEntry {
     uuid: string;
@@ -182,11 +183,17 @@ export interface LeaderboardEntry {
     };
 }
 export interface WeeklyRaceEntry {
-    uuid: string;
-    nickname: string;
-    country: string;
-    time: number;
     rank: number;
+    player: {
+        uuid: string;
+        nickname: string;
+        roleType: number;
+        eloRate: number;
+        eloRank: number;
+        country: string | null;
+    };
+    time: number;
+    replayExist: boolean;
 }
 export interface SeasonHistoryEntry {
     season: number;
