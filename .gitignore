@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output — included in repo for zero-install usage
+# Uncomment the line below if you prefer users build from source
+# dist/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test output
+coverage/

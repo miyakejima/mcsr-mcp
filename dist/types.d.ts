@@ -1,0 +1,197 @@
+export type UserIdentifier = string;
+export interface ApiResponse<T> {
+    status: "success" | "error";
+    data: T;
+}
+export interface ApiError {
+    error?: string;
+    params?: Record<string, string[]>;
+}
+export interface PlayerSummary {
+    uuid: string;
+    nickname: string;
+    roleType: number;
+    eloRate: number;
+    eloRank: number;
+    country: string;
+}
+export interface StatBlock {
+    bestTime: {
+        ranked: number;
+        casual: number;
+    };
+    highestWinStreak: {
+        ranked: number;
+        casual: number;
+    };
+    currentWinStreak: {
+        ranked: number;
+        casual: number;
+    };
+    playedMatches: {
+        ranked: number;
+        casual: number;
+    };
+    playtime: {
+        ranked: number;
+        casual: number;
+    };
+    completionTime: {
+        ranked: number;
+        casual: number;
+    };
+    forfeits: {
+        ranked: number;
+        casual: number;
+    };
+    completions: {
+        ranked: number;
+        casual: number;
+    };
+    wins: {
+        ranked: number;
+        casual: number;
+    };
+    loses: {
+        ranked: number;
+        casual: number;
+    };
+}
+export interface Achievement {
+    id: string;
+    date: number;
+    data: string[];
+    level: number;
+    value: number | null;
+    goal: number | null;
+}
+export interface PhaseResult {
+    phase: number;
+    eloRate: number;
+    eloRank: number;
+    point: number;
+}
+export interface SeasonResult {
+    last: {
+        eloRate: number;
+        eloRank: number;
+        phasePoint: number;
+    };
+    highest: number;
+    lowest: number;
+    phases: PhaseResult[];
+}
+export interface UserConnections {
+    discord?: {
+        id: string;
+        name: string;
+    };
+    youtube?: {
+        id: string;
+        name: string;
+    };
+    twitch?: {
+        id: string;
+        name: string;
+    };
+}
+export interface UserProfile extends PlayerSummary {
+    statistics: {
+        season: StatBlock;
+        total: StatBlock;
+    };
+    achievements: {
+        season: Achievement[];
+        total: Achievement[];
+    };
+    timestamp: {
+        firstOnline: number;
+        lastOnline: number;
+        lastRanked: number;
+        nextDecay: number;
+    };
+    seasonResult: SeasonResult;
+    connections: UserConnections;
+    weeklyRaces: unknown[];
+}
+export interface SeedInfo {
+    id: string;
+    overworld: string;
+    nether: string;
+    endTowers: number[];
+    variations: string[];
+}
+export interface MatchResult {
+    uuid: string;
+    time: number;
+}
+export interface EloChange {
+    uuid: string;
+    change: number;
+    eloRate: number;
+}
+export interface VodLink {
+    uuid: string;
+    url: string;
+    startsAt: number;
+}
+export interface MatchRank {
+    season: number | null;
+    allTime: number | null;
+}
+export interface Match {
+    id: number;
+    type: number;
+    seed: SeedInfo;
+    category: string;
+    gameMode: string;
+    players: PlayerSummary[];
+    spectators: unknown[];
+    result: MatchResult;
+    forfeited: boolean;
+    decayed: boolean;
+    rank: MatchRank;
+    vod: VodLink[];
+    changes: EloChange[];
+    beginner: boolean;
+    botSource: string | null;
+    season: number;
+    date: number;
+    seedType: string;
+    bastionType: string;
+    tag: string | null;
+}
+export interface VersusStats {
+    player1: PlayerSummary;
+    player2: PlayerSummary;
+    totalMatches: number;
+    player1Wins: number;
+    player2Wins: number;
+}
+export interface LeaderboardEntry {
+    uuid: string;
+    nickname: string;
+    roleType: number;
+    eloRate: number;
+    eloRank: number;
+    country: string;
+    seasonResult: {
+        eloRate: number;
+        eloRank: number;
+        phasePoint: number;
+    };
+}
+export interface WeeklyRaceEntry {
+    uuid: string;
+    nickname: string;
+    country: string;
+    time: number;
+    rank: number;
+}
+export interface SeasonHistoryEntry {
+    season: number;
+    eloRate: number;
+    eloRank: number;
+    phasePoint: number;
+}
+//# sourceMappingURL=types.d.ts.map
